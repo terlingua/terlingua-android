@@ -1,0 +1,3 @@
+title: "Hashes, MACs and Birthday Bounds"
+summary: "Preimage, second-preimage and collision resistance, birthday-bound arithmetic for hashes and random nonces, length extension versus HMAC, composing encryption with MACs, and AEAD nonce reuse and misuse resistance."
+draft: false

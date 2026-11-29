@@ -1,0 +1,3 @@
+title: "Latency Scales and CPU Pipeline Realities"
+summary: "The order-of-magnitude latency ladder from a clock cycle to a cross-region round trip, pipelining and superscalar issue, out-of-order execution and memory-level parallelism, branch prediction and the cost of mispredictions, and SIMD data-level parallelism."
+draft: false

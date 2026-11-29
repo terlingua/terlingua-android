@@ -1,0 +1,3 @@
+title: "Web Security Invariants"
+summary: "Origins and the same-origin policy, what CORS does and does not enforce, CSRF and SameSite cookies, XSS and the limits of HttpOnly and cookie prefixes, and JWT validation pitfalls."
+draft: false

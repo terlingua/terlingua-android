@@ -1,0 +1,3 @@
+title: "Symmetric Encryption and Mode Failures"
+summary: "Block ciphers as permutations, padding and ECB pattern leakage, CBC initialization vectors and padding oracles, CTR keystreams and nonce reuse, and why unauthenticated ciphertext is malleable."
+draft: false

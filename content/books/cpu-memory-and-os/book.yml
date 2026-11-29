@@ -1,0 +1,12 @@
+title: "CPU, Memory & OS Mechanical Sympathy"
+author: "terlingua-team"
+summary: "The hardware and operating-system invariants that govern real program performance: CPU caches, virtual memory, atomics and memory ordering, syscalls, and storage durability."
+date: 2026-11-27
+tags:
+  - "systems"
+  - "performance"
+  - "cpu"
+  - "memory"
+  - "concurrency"
+  - "operating-systems"
+draft: false

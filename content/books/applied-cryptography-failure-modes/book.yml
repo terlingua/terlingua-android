@@ -1,0 +1,10 @@
+title: "Applied Cryptography Primitives: How They Break"
+author: "terlingua-team"
+summary: "The mathematical invariants, failure modes, and web security boundaries behind symmetric ciphers, AEAD, hashes, HMAC, public-key primitives, password KDFs, and browser origin models."
+date: 2026-11-27
+tags:
+  - "cryptography"
+  - "security"
+  - "web-security"
+  - "fundamentals"
+draft: false

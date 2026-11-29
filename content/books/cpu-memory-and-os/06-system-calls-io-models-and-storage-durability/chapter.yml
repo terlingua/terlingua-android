@@ -1,0 +1,3 @@
+title: "System Calls, I/O Models and Storage Durability"
+summary: "User/kernel transitions and the vDSO, blocking, readiness and completion I/O models, the page cache and exactly what write, fflush, fsync and fdatasync guarantee, and crash-safe atomic file replacement."
+draft: false

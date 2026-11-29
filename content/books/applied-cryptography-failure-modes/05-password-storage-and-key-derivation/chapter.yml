@@ -1,0 +1,3 @@
+title: "Password Storage and Key Derivation"
+summary: "Why fast hashes fail for passwords, salts, peppers and precomputation, work factors and memory-hard KDFs, HKDF versus password hashing, and migrating legacy password hashes."
+draft: false

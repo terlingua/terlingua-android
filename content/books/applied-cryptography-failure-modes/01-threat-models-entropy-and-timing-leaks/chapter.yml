@@ -1,0 +1,3 @@
+title: "Threat Models, Entropy and Timing Leaks"
+summary: "Kerckhoffs's principle and attacker models, cryptographically secure versus general-purpose random number generators, brute-force and bit-security arithmetic, and how early-exit comparisons leak secrets through timing."
+draft: false

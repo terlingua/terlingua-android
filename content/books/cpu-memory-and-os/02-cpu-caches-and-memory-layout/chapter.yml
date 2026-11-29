@@ -1,0 +1,3 @@
+title: "CPU Caches and Memory Layout"
+summary: "Cache lines and locality, pointer chasing versus contiguous arrays, array-of-structs versus struct-of-arrays with byte-level arithmetic, strides, prefetching and set-associative conflict misses, and working sets, NUMA and chiplet topologies."
+draft: false

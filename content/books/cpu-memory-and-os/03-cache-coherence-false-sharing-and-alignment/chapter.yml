@@ -1,0 +1,3 @@
+title: "Cache Coherence, False Sharing and Alignment"
+summary: "MESI and MOESI ownership, cache-line ping-pong, false sharing between independent variables, alignment and padding arithmetic, struct layout rules, and separating hot fields such as ring-buffer indexes onto their own lines."
+draft: false

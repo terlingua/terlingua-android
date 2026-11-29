@@ -1,0 +1,3 @@
+title: "Asymmetric Primitives and Key Exchange"
+summary: "Hybrid and envelope encryption, Diffie-Hellman with and without authentication, forward secrecy, why textbook RSA fails and what OAEP and PSS fix, equivalent key strengths, and the quantum threat."
+draft: false

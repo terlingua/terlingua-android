@@ -1,0 +1,3 @@
+title: "Cross-Chapter Review and Performance Diagnosis"
+summary: "Realistic symptom sets from profilers, counters and incidents: CPU-bound versus memory-bound code, contention and system time, and durability loss and tail latency, each mapped to the most likely mechanism and the right first measurement."
+draft: false
