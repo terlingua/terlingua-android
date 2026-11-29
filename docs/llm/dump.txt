@@ -1,4 +1,4 @@
-# terlingua-android export 2026-11-28T08:08:03Z
+# terlingua-android export 2026-11-29T01:12:16Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -287,6 +287,51 @@ content/
         03-security-services-and-cost.md
         chapter.yml
       book.yml
+    applied-cryptography-failure-modes/
+      01-threat-models-entropy-and-timing-leaks/
+        01-kerckhoffs-and-attacker-models.md
+        02-csprng-versus-general-purpose-prng.md
+        03-entropy-and-brute-force-arithmetic.md
+        04-timing-leaks-and-constant-time-comparison.md
+        chapter.yml
+      02-symmetric-encryption-and-mode-failures/
+        01-block-ciphers-padding-and-ecb.md
+        02-cbc-ivs-and-padding-oracles.md
+        03-ctr-keystreams-and-nonce-reuse.md
+        04-malleability-and-encryption-without-integrity.md
+        chapter.yml
+      03-hashes-macs-and-birthday-bounds/
+        01-preimage-second-preimage-and-collisions.md
+        02-birthday-bounds-and-random-nonces.md
+        03-length-extension-and-hmac.md
+        04-composing-encryption-and-macs.md
+        05-aead-nonce-reuse-and-misuse-resistance.md
+        chapter.yml
+      04-asymmetric-primitives-and-key-exchange/
+        01-hybrid-and-envelope-encryption.md
+        02-diffie-hellman-authentication-and-forward-secrecy.md
+        03-textbook-rsa-signatures-and-padding.md
+        04-key-sizes-and-the-quantum-threat.md
+        chapter.yml
+      05-password-storage-and-key-derivation/
+        01-why-fast-hashes-fail-for-passwords.md
+        02-salts-peppers-and-precomputation.md
+        03-work-factors-and-memory-hard-kdfs.md
+        04-hkdf-and-password-hash-migration.md
+        chapter.yml
+      06-web-security-invariants/
+        01-origins-and-the-same-origin-policy.md
+        02-cors-what-it-enforces-and-what-it-does-not.md
+        03-csrf-and-samesite-cookies.md
+        04-xss-httponly-and-cookie-prefixes.md
+        05-jwt-validation-pitfalls.md
+        chapter.yml
+      07-cross-chapter-review-and-vulnerability-triage/
+        01-triage-symmetric-designs.md
+        02-triage-secrets-randomness-and-passwords.md
+        03-triage-web-trust-boundaries.md
+        chapter.yml
+      book.yml
     blazor-basics/
       01-getting-started/
         01-what-is-blazor.md
@@ -325,6 +370,53 @@ content/
       07-smells-and-refactoring/
         01-code-smells.md
         02-refactoring-safely.md
+        chapter.yml
+      book.yml
+    cpu-memory-and-os/
+      01-latency-scales-and-cpu-pipeline-realities/
+        01-the-latency-hierarchy.md
+        02-pipelining-and-superscalar-execution.md
+        03-out-of-order-execution-and-memory-level-parallelism.md
+        04-branch-prediction-and-mispredictions.md
+        05-simd-data-level-parallelism.md
+        chapter.yml
+      02-cpu-caches-and-memory-layout/
+        01-cache-lines-and-locality.md
+        02-pointer-chasing-versus-contiguous-arrays.md
+        03-array-of-structs-versus-struct-of-arrays.md
+        04-strides-prefetching-and-set-associativity.md
+        05-working-sets-and-numa.md
+        chapter.yml
+      03-cache-coherence-false-sharing-and-alignment/
+        01-mesi-and-cache-line-ownership.md
+        02-false-sharing.md
+        03-alignment-padding-and-struct-layout.md
+        04-padding-hot-fields-and-ring-buffers.md
+        chapter.yml
+      04-virtual-memory-pages-and-processes/
+        01-address-translation-and-page-tables.md
+        02-tlb-reach-and-huge-pages.md
+        03-page-faults-mmap-and-the-page-cache.md
+        04-fork-copy-on-write-and-overcommit.md
+        05-stacks-heaps-and-context-switches.md
+        chapter.yml
+      05-synchronization-atomics-and-memory-models/
+        01-races-data-races-and-atomic-rmw.md
+        02-locks-futexes-spinlocks-and-convoys.md
+        03-compare-and-swap-and-lock-freedom.md
+        04-store-buffers-and-memory-ordering.md
+        05-acquire-release-volatile-and-language-models.md
+        chapter.yml
+      06-system-calls-io-models-and-storage-durability/
+        01-system-calls-mode-switches-and-the-vdso.md
+        02-blocking-readiness-and-completion-io.md
+        03-the-page-cache-write-and-fsync.md
+        04-crash-safe-file-replacement.md
+        chapter.yml
+      07-cross-chapter-review-and-performance-diagnosis/
+        01-cpu-bound-versus-memory-bound-symptoms.md
+        02-contention-and-system-time-symptoms.md
+        03-durability-and-tail-latency-incidents.md
         chapter.yml
       book.yml
     dapper/
