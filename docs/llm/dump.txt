@@ -1,4 +1,4 @@
-# terlingua-android export 2026-12-23T23:54:11Z
+# terlingua-android export 2026-12-23T23:57:58Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
