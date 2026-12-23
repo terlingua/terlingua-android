@@ -1,4 +1,4 @@
-# terlingua-android export 2026-11-29T01:12:16Z
+# terlingua-android export 2026-12-23T23:48:17Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -10597,9 +10597,9 @@ kotlin.code.style=official
 ==> gradle/libs.versions.toml <==
 [versions]
 agp = "9.5.3"
-kotlin = "2.4.21"
-ksp = "2.3.14"
-composeBom = "2026.11.01"
+kotlin = "2.5.0"
+ksp = "2.3.15"
+composeBom = "2026.12.00"
 activity = "1.13.0"
 coreKtx = "1.19.1"
 lifecycle = "2.11.1"
@@ -10614,7 +10614,7 @@ kotlinxCoroutines = "1.11.0"
 zxing = "3.5.4"
 snakeyamlEngine = "3.2"
 commonmark = "0.33.0"
-sqliteJdbc = "3.54.1.0"
+sqliteJdbc = "3.55.0.0"
 junit = "4.13.2"
 robolectric = "4.18.1"
 androidxTestCore = "1.7.0"
@@ -10676,7 +10676,7 @@ room3 = { id = "androidx.room3", version.ref = "room3" }
 ==> gradle/wrapper/gradle-wrapper.properties <==
 distributionBase=GRADLE_USER_HOME
 distributionPath=wrapper/dists
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-bin.zip
 networkTimeout=10000
 retries=0
 retryBackOffMs=500
