@@ -1198,3 +1198,103 @@ kushal@fedora:~/src/kotlin/terlingua-android$
 
 
 
+kushal@fedora:~/src/ts/kphoto$ cd ~/src/kotlin/terlingua-android/; time bash export.sh > docs/llm/vendor/claude/output.txt; time ./gradlew wrapper --gradle-version 9.9.4 --warning-mode all; time ./gradlew -p build-logic test; time ./gradlew :app:testDebugUnitTest; time ./gradlew :app:assembleDebug;
+Wrote /home/kushal/src/kotlin/terlingua-android/docs/llm/dump.txt: 711988 bytes, ~177997 tokens
+  git-tracked files in tree: 1867
+  exported text files: 147, content files (tree only): 1699, path only: 2
+  largest exported:
+       34520  LICENSE
+       20319  build-logic/src/main/kotlin/io/github/terlingua/build/content/SyntaxHighlighter.kt
+       17731  app/src/main/kotlin/io/github/terlingua/books/ui/theme/Theme.kt
+       15917  app/src/main/kotlin/io/github/terlingua/books/ui/reader/QuizCard.kt
+       15849  app/src/main/kotlin/io/github/terlingua/books/ui/reader/SectionReader.kt
+       15426  README.md
+       15191  build-logic/src/main/kotlin/io/github/terlingua/build/content/ContentLoader.kt
+       14345  app/src/main/res/values/strings.xml
+       13365  app/src/main/kotlin/io/github/terlingua/books/ui/book/TableOfContents.kt
+       13067  app/src/main/kotlin/io/github/terlingua/books/ui/search/SearchScreen.kt
+
+real	0m2.251s
+user	0m1.102s
+sys	0m1.195s
+Starting a Gradle Daemon, 1 busy Daemon could not be reused, use --status for details
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 3s
+1 actionable task: 1 up-to-date
+Configuration cache entry reused.
+
+real    0m4.100s
+user    0m0.984s
+sys	0m0.174s
+Starting a Gradle Daemon, 1 busy and 1 incompatible Daemons could not be reused, use --status for details
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 3s
+8 actionable tasks: 1 executed, 7 up-to-date
+Configuration cache entry reused.
+
+real    0m3.913s
+user    0m0.891s
+sys	0m0.121s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 2s
+37 actionable tasks: 37 up-to-date
+Configuration cache entry reused.
+
+real    0m2.143s
+user    0m0.850s
+sys     0m0.115s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 843ms
+40 actionable tasks: 40 up-to-date
+Configuration cache entry reused.
+
+real    0m0.907s
+user    0m0.949s
+sys     0m0.106s
+kushal@fedora:~/src/kotlin/terlingua-android$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
