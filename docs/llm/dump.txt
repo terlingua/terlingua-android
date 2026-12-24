@@ -1,4 +1,4 @@
-# terlingua-android export 2026-12-23T23:57:58Z
+# terlingua-android export 2026-12-24T00:00:09Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -10676,7 +10676,7 @@ room3 = { id = "androidx.room3", version.ref = "room3" }
 ==> gradle/wrapper/gradle-wrapper.properties <==
 distributionBase=GRADLE_USER_HOME
 distributionPath=wrapper/dists
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-bin.zip
 networkTimeout=10000
 retries=0
 retryBackOffMs=500

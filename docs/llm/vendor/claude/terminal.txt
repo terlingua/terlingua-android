@@ -118,9 +118,63 @@ kushal@fedora:~/src/kotlin/terlingua-android$
 
 
 
+kushal@fedora:~/src/kotlin/terlingua-android$ cd ~/src/kotlin/terlingua-android/; time bash export.sh > docs/llm/vendor/claude/output.txt; time ./gradlew wrapper --gradle-version 9.9.4 --warning-mode all; time ./gradlew -p build-logic test; time ./gradlew :app:testDebugUnitTest; time ./gradlew :app:assembleDebug;
+Wrote /home/kushal/src/kotlin/terlingua-android/docs/llm/dump.txt: 464810 bytes, ~116202 tokens
+  git-tracked files in tree: 1789
+  exported text files: 110, content files (tree only): 1659, path only: 6
+  largest exported:
+       34520  LICENSE
+       20319  build-logic/src/main/kotlin/io/github/terlingua/build/content/SyntaxHighlighter.kt
+       15191  build-logic/src/main/kotlin/io/github/terlingua/build/content/ContentLoader.kt
+       12894  build-logic/src/main/kotlin/io/github/terlingua/build/content/MarkdownCompiler.kt
+       12758  README.md
+       11915  app/src/main/kotlin/io/github/terlingua/books/ui/book/BookScreen.kt
+       11671  app/src/main/kotlin/io/github/terlingua/books/ui/reader/MarkdownContent.kt
+       10099  build-logic/src/main/kotlin/io/github/terlingua/build/content/DatabaseWriter.kt
+        9959  app/src/main/kotlin/io/github/terlingua/books/ui/settings/SettingsScreen.kt
+        9615  app/src/main/kotlin/io/github/terlingua/books/ui/theme/Theme.kt
 
+real	0m2.070s
+user	0m0.957s
+sys	0m1.155s
+Calculating task graph as no cached configuration is available for tasks: wrapper --gradle-version 9.9.4
 
+BUILD SUCCESSFUL in 2s
+6 actionable tasks: 2 executed, 4 up-to-date
+Configuration cache entry stored.
 
+real    0m2.795s
+user    0m0.951s
+sys	0m0.153s
+Reusing configuration cache.
 
+BUILD SUCCESSFUL in 606ms
+8 actionable tasks: 1 executed, 7 up-to-date
+Configuration cache entry reused.
 
+real    0m0.655s
+user    0m0.879s
+sys	0m0.114s
+Reusing configuration cache.
+
+> Task :app:compileDebugTerlinguaContent
+Terlingua content: 28 book(s), 3 image(s)
+
+BUILD SUCCESSFUL in 5s
+37 actionable tasks: 1 executed, 36 up-to-date
+Configuration cache entry reused.
+
+real    0m5.136s
+user    0m0.938s
+sys	0m0.100s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 540ms
+40 actionable tasks: 40 up-to-date
+Configuration cache entry reused.
+
+real    0m0.596s
+user    0m0.861s
+sys	0m0.099s
+kushal@fedora:~/src/kotlin/terlingua-android$ 
 
