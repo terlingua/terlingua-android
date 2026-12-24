@@ -398,3 +398,103 @@ kushal@fedora:~/src/kotlin/terlingua-android$ git rm app/src/main/res/raw/feedba
 
 
 
+kushal@fedora:~/src/kotlin/myweather$ cd ~/src/kotlin/terlingua-android/; time bash export.sh > docs/llm/vendor/claude/output.txt; time ./gradlew wrapper --gradle-version 9.9.4 --warning-mode all; time ./gradlew -p build-logic test; time ./gradlew :app:testDebugUnitTest; time ./gradlew :app:assembleDebug;
+Wrote /home/kushal/src/kotlin/terlingua-android/docs/llm/dump.txt: 466950 bytes, ~116737 tokens
+  git-tracked files in tree: 1831
+  exported text files: 110, content files (tree only): 1699, path only: 6
+  largest exported:
+       34520  LICENSE
+       20319  build-logic/src/main/kotlin/io/github/terlingua/build/content/SyntaxHighlighter.kt
+       15191  build-logic/src/main/kotlin/io/github/terlingua/build/content/ContentLoader.kt
+       12894  build-logic/src/main/kotlin/io/github/terlingua/build/content/MarkdownCompiler.kt
+       12758  README.md
+       11915  app/src/main/kotlin/io/github/terlingua/books/ui/book/BookScreen.kt
+       11671  app/src/main/kotlin/io/github/terlingua/books/ui/reader/MarkdownContent.kt
+       10099  build-logic/src/main/kotlin/io/github/terlingua/build/content/DatabaseWriter.kt
+        9959  app/src/main/kotlin/io/github/terlingua/books/ui/settings/SettingsScreen.kt
+        9615  app/src/main/kotlin/io/github/terlingua/books/ui/theme/Theme.kt
+
+real	0m2.025s
+user	0m0.940s
+sys	0m1.147s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 761ms
+1 actionable task: 1 up-to-date
+Configuration cache entry reused.
+
+real    0m0.850s
+user    0m0.830s
+sys	0m0.136s
+Starting a Gradle Daemon, 1 busy and 1 incompatible Daemons could not be reused, use --status for details
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 3s
+8 actionable tasks: 1 executed, 7 up-to-date
+Configuration cache entry reused.
+
+real    0m3.909s
+user    0m0.907s
+sys     0m0.117s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 635ms
+37 actionable tasks: 37 up-to-date
+Configuration cache entry reused.
+
+real    0m0.696s
+user    0m0.773s
+sys     0m0.099s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 485ms
+40 actionable tasks: 40 up-to-date
+Configuration cache entry reused.
+
+real    0m0.538s
+user	0m0.783s
+sys	0m0.097s
+kushal@fedora:~/src/kotlin/terlingua-android$ git rm app/src/main/res/raw/feedback_correct.wav app/src/main/res/raw/feedback_incorrect.wav app/src/main/res/raw/feedback_tap.wav app/src/main/res/raw/feedback_toggle.wav
+rm 'app/src/main/res/raw/feedback_correct.wav'
+rm 'app/src/main/res/raw/feedback_incorrect.wav'
+rm 'app/src/main/res/raw/feedback_tap.wav'
+rm 'app/src/main/res/raw/feedback_toggle.wav'
+kushal@fedora:~/src/kotlin/terlingua-android$ cd ~/src/kotlin/terlingua-android/; time bash export.sh > docs/llm/vendor/claude/output.txt; time ./gradlew wrapper --gradle-version 9.9.4 --warning-mode all; time ./gradlew -p build-logic test; time ./gradlew :app:testDebugUnitTest; time ./gradlew :app:assembleDebug;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
