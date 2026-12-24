@@ -698,3 +698,103 @@ kushal@fedora:~/src/kotlin/terlingua-android$
 
 
 
+kushal@fedora:~/src/kotlin/terlingua-android$ cd ~/src/kotlin/terlingua-android/; time bash export.sh > docs/llm/vendor/claude/output.txt; time ./gradlew wrapper --gradle-version 9.9.4 --warning-mode all; time ./gradlew -p build-logic test; time ./gradlew :app:testDebugUnitTest; time ./gradlew :app:assembleDebug;
+Wrote /home/kushal/src/kotlin/terlingua-android/docs/llm/dump.txt: 711631 bytes, ~177907 tokens
+  git-tracked files in tree: 1865
+  exported text files: 147, content files (tree only): 1699, path only: 2
+  largest exported:
+       34520  LICENSE
+       20319  build-logic/src/main/kotlin/io/github/terlingua/build/content/SyntaxHighlighter.kt
+       17731  app/src/main/kotlin/io/github/terlingua/books/ui/theme/Theme.kt
+       15917  app/src/main/kotlin/io/github/terlingua/books/ui/reader/QuizCard.kt
+       15849  app/src/main/kotlin/io/github/terlingua/books/ui/reader/SectionReader.kt
+       15426  README.md
+       15191  build-logic/src/main/kotlin/io/github/terlingua/build/content/ContentLoader.kt
+       14345  app/src/main/res/values/strings.xml
+       13365  app/src/main/kotlin/io/github/terlingua/books/ui/book/TableOfContents.kt
+       13067  app/src/main/kotlin/io/github/terlingua/books/ui/search/SearchScreen.kt
+
+real	0m2.300s
+user	0m1.049s
+sys	0m1.299s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 412ms
+1 actionable task: 1 up-to-date
+Configuration cache entry reused.
+
+real	0m0.473s
+user	0m0.774s
+sys	0m0.102s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 529ms
+8 actionable tasks: 1 executed, 7 up-to-date
+Configuration cache entry reused.
+
+real    0m0.583s
+user    0m0.825s
+sys	0m0.094s
+Reusing configuration cache.
+
+> Task :app:testDebugUnitTest
+
+LibraryScreenTest > cardsKeepTheSameHeightWhateverTheirContent FAILED
+    java.lang.AssertionError at LibraryScreenTest.kt:133
+
+91 tests completed, 1 failed
+
+> Task :app:testDebugUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/kushal/src/kotlin/terlingua-android/app/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 10s
+37 actionable tasks: 1 executed, 36 up-to-date
+Configuration cache entry reused.
+
+real    0m10.088s
+user    0m0.941s
+sys     0m0.104s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 466ms
+40 actionable tasks: 40 up-to-date
+Configuration cache entry reused.
+
+real    0m0.529s
+user    0m0.896s
+sys     0m0.122s
+kushal@fedora:~/src/kotlin/terlingua-android$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
