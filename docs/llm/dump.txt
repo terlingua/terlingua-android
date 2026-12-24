@@ -1,4 +1,4 @@
-# terlingua-android export 2026-12-24T00:02:30Z
+# terlingua-android export 2026-12-24T01:47:54Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -2300,7 +2300,11 @@ docs/
           2.md
           3.md
           4.md
+          5.md
         terminal.txt
+      gemini/
+        prompts/
+          1.md
 export.sh
 gradle.properties
 gradle/
