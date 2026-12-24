@@ -1,4 +1,4 @@
-# terlingua-android export 2026-12-24T00:00:09Z
+# terlingua-android export 2026-12-24T00:02:30Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -1182,6 +1182,54 @@ content/
         01-the-certainty-scorecard.md
         02-practical-eating-and-labels.md
         03-cumulative-review.md
+        chapter.yml
+      book.yml
+    personal-finance-fundamentals/
+      01-cash-flow-net-worth-and-liquidity/
+        01-net-worth-versus-cash-flow.md
+        02-savings-rate-versus-investment-return.md
+        03-fixed-costs-opportunity-cost-and-sunk-cost.md
+        04-liquidity-and-emergency-runway.md
+        05-budgeting-systems-and-lifestyle-creep.md
+        chapter.yml
+      02-time-value-of-money-inflation-and-compounding/
+        01-simple-versus-compound-interest.md
+        02-apr-apy-and-compounding-frequency.md
+        03-future-value-present-value-and-annuities.md
+        04-doubling-time-and-starting-early.md
+        05-nominal-versus-real-returns.md
+        chapter.yml
+      03-credit-debt-and-amortization/
+        01-amortization-and-extra-principal.md
+        02-revolving-credit-and-minimum-payments.md
+        03-avalanche-versus-snowball.md
+        04-secured-debt-refinancing-and-prepaying.md
+        chapter.yml
+      04-risk-return-diversification-and-investing-mechanics/
+        01-asset-classes-by-cash-flow.md
+        02-arithmetic-versus-geometric-returns.md
+        03-diversification-and-compensated-risk.md
+        04-active-management-arithmetic-and-index-funds.md
+        05-fee-drag-rebalancing-and-lump-sums.md
+        chapter.yml
+      05-tax-advantaged-accounts-and-asset-location/
+        01-traditional-versus-roth.md
+        02-employer-match-vesting-and-limits.md
+        03-hsa-and-529-accounts.md
+        04-taxable-accounts-and-asset-location.md
+        chapter.yml
+      06-insurance-major-decisions-and-behavioral-traps/
+        01-expected-value-deductibles-and-tail-risk.md
+        02-core-coverage-term-versus-whole-life-and-estate-basics.md
+        03-renting-versus-buying.md
+        04-behavioral-biases-and-fraud-red-flags.md
+        05-human-capital-and-equity-compensation.md
+        chapter.yml
+      07-financial-independence-retirement-and-case-studies/
+        01-sequence-of-returns-risk.md
+        02-safe-withdrawal-rates.md
+        03-cross-chapter-diagnostic-cases.md
+        04-life-stage-capstones.md
         chapter.yml
       book.yml
     relational-sql-and-transactions/
