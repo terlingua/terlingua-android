@@ -898,3 +898,103 @@ kushal@fedora:~/src/kotlin/terlingua-android$
 
 
 
+kushal@fedora:~/src/kotlin/terlingua-android$ cd ~/src/kotlin/terlingua-android/; time bash export.sh > docs/llm/vendor/claude/output.txt; time ./gradlew wrapper --gradle-version 9.9.4 --warning-mode all; time ./gradlew -p build-logic test; time ./gradlew :app:testDebugUnitTest; time ./gradlew :app:assembleDebug;
+Wrote /home/kushal/src/kotlin/terlingua-android/docs/llm/dump.txt: 711958 bytes, ~177989 tokens
+  git-tracked files in tree: 1865
+  exported text files: 147, content files (tree only): 1699, path only: 2
+  largest exported:
+       34520  LICENSE
+       20319  build-logic/src/main/kotlin/io/github/terlingua/build/content/SyntaxHighlighter.kt
+       17731  app/src/main/kotlin/io/github/terlingua/books/ui/theme/Theme.kt
+       15917  app/src/main/kotlin/io/github/terlingua/books/ui/reader/QuizCard.kt
+       15849  app/src/main/kotlin/io/github/terlingua/books/ui/reader/SectionReader.kt
+       15426  README.md
+       15191  build-logic/src/main/kotlin/io/github/terlingua/build/content/ContentLoader.kt
+       14345  app/src/main/res/values/strings.xml
+       13365  app/src/main/kotlin/io/github/terlingua/books/ui/book/TableOfContents.kt
+       13067  app/src/main/kotlin/io/github/terlingua/books/ui/search/SearchScreen.kt
+
+real	0m2.237s
+user	0m1.056s
+sys	0m1.253s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 420ms
+1 actionable task: 1 up-to-date
+Configuration cache entry reused.
+
+real	0m0.481s
+user	0m0.811s
+sys	0m0.093s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 497ms
+8 actionable tasks: 1 executed, 7 up-to-date
+Configuration cache entry reused.
+
+real    0m0.546s
+user    0m0.850s
+sys	0m0.098s
+Reusing configuration cache.
+
+> Task :app:compileDebugUnitTestKotlin
+w: file:///home/kushal/src/kotlin/terlingua-android/app/src/test/kotlin/io/github/terlingua/books/ui/LibraryScreenTest.kt:41:29 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+
+[Incubating] Problems report is available at: file:///home/kushal/src/kotlin/terlingua-android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 11s
+37 actionable tasks: 7 executed, 30 up-to-date
+Configuration cache entry reused.
+
+real    0m11.752s
+user    0m0.982s
+sys     0m0.101s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 1s
+40 actionable tasks: 3 executed, 37 up-to-date
+Configuration cache entry reused.
+
+real    0m1.222s
+user    0m0.937s
+sys	0m0.193s
+kushal@fedora:~/src/kotlin/terlingua-android$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
