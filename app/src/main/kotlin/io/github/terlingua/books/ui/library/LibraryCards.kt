@@ -30,11 +30,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -186,9 +188,7 @@ internal fun BookCard(item: LibraryItem, onOpen: (String) -> Unit, modifier: Mod
                 )
             }
             Text(book.summary, style = MaterialTheme.typography.bodyMedium, minLines = 3, maxLines = 3, overflow = TextOverflow.Ellipsis)
-            FlowRow(Modifier.heightIn(min = 26.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), maxLines = 1) {
-                book.tags.forEach { TagPill(it) }
-            }
+            TagRow(book.tags)
             Text(
                 stringResource(R.string.book_stats, book.chapterCount, book.sectionCount, book.readingMinutes),
                 style = MaterialTheme.typography.labelMedium,
@@ -199,5 +199,14 @@ internal fun BookCard(item: LibraryItem, onOpen: (String) -> Unit, modifier: Mod
             Spacer(Modifier.height(2.dp))
             BookProgressRow(item.progress)
         }
+    }
+}
+
+/** One line of tags; an invisible pill holds the space when there are none, whatever the text size. */
+@Composable
+private fun TagRow(tags: List<String>) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), maxLines = 1) {
+        if (tags.isEmpty()) TagPill("", Modifier.alpha(0f).clearAndSetSemantics {})
+        tags.forEach { TagPill(it) }
     }
 }

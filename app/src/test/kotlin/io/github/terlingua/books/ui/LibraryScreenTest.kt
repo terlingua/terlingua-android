@@ -7,7 +7,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -128,7 +128,7 @@ class LibraryScreenTest {
     fun cardsKeepTheSameHeightWhateverTheirContent() {
         show(LibraryUiState(loading = false, items = listOf(LibraryItem(book, 0.5f), LibraryItem(finished, 1f)), sort = LibrarySort.Title))
         scrollTo("book-finished-book")
-        val height = compose.onNodeWithTag("book-finished-book").getBoundsInRoot().height
+        val height = compose.onNodeWithTag("book-finished-book").getUnclippedBoundsInRoot().height
         scrollTo("book-sample-book")
         compose.onNodeWithTag("book-sample-book").assertHeightIsEqualTo(height)
     }
