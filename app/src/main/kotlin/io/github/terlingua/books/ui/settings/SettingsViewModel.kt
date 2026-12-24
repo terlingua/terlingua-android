@@ -10,18 +10,32 @@ import io.github.terlingua.books.domain.ProgressCodec
 import io.github.terlingua.books.domain.ProgressRepository
 import io.github.terlingua.books.domain.Settings
 import io.github.terlingua.books.domain.SettingsRepository
-import io.github.terlingua.books.domain.ThemeMode
+import io.github.terlingua.books.domain.StudyStats
+import io.github.terlingua.books.domain.StudyStatsCalculator
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.ZoneId
 
 sealed interface SettingsMessage {
     data object Exported : SettingsMessage
     data class Failed(val reason: String) : SettingsMessage
+}
+
+/** What the bundled library holds and how much of it has been studied on this device. */
+data class LibraryOverview(
+    val books: List<BookSummary> = emptyList(),
+    val withProgress: List<BookSummary> = emptyList(),
+    val stats: StudyStats = StudyStats(),
+) {
+    val sectionCount: Int get() = books.sumOf { it.sectionCount }
+    val questionCount: Int get() = books.sumOf { it.questionCount }
 }
 
 class SettingsViewModel(
@@ -35,17 +49,22 @@ class SettingsViewModel(
     val settings: StateFlow<Settings> = settingsRepository.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Settings())
 
-    val books: StateFlow<List<BookSummary>> = flow { emit(books.books()) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val overview: StateFlow<LibraryOverview> =
+        combine(flow { emit(books.books() to books.sectionsByBook()) }, progress.observeAll()) { (list, sections), stored ->
+            val zone = ZoneId.systemDefault()
+            LibraryOverview(
+                books = list,
+                withProgress = list.filter { stored[it.slug]?.isStarted == true },
+                stats = StudyStatsCalculator.stats(sections, stored, LocalDate.now(zone), zone),
+            )
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LibraryOverview())
 
     private val _message = MutableStateFlow<SettingsMessage?>(null)
     val message: StateFlow<SettingsMessage?> = _message.asStateFlow()
 
     fun suggestedFileName(): String = files.suggestedName()
 
-    fun setTheme(theme: ThemeMode) = launch { settingsRepository.setTheme(theme) }
-    fun setSound(enabled: Boolean) = launch { settingsRepository.setSound(enabled) }
-    fun setHaptics(enabled: Boolean) = launch { settingsRepository.setHaptics(enabled) }
+    fun update(transform: (Settings) -> Settings) = launch { settingsRepository.update(transform) }
 
     fun exportTo(uri: Uri) = launch {
         runCatching { files.write(uri, ProgressCodec.encode(progress.exportAll())) }

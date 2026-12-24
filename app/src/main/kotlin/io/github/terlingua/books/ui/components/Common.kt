@@ -1,6 +1,8 @@
 package io.github.terlingua.books.ui.components
 
+import android.content.res.AssetManager
 import android.graphics.BitmapFactory
+import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -65,22 +67,39 @@ fun MessageState(icon: ImageVector, title: String, body: String?, modifier: Modi
     }
 }
 
+private const val CACHE_BYTES = 24 * 1024 * 1024
+
+private val bitmapCache = object : LruCache<String, ImageBitmap>(CACHE_BYTES) {
+    override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4
+}
+
+/** Decodes a bundled image off the main thread, downsampled so its longer side stays near [maxPixels]. */
 @Composable
-fun rememberAssetBitmap(path: String?): ImageBitmap? {
-    val context = LocalContext.current
-    val bitmap by produceState<ImageBitmap?>(initialValue = null, path) {
-        value = path?.let {
-            withContext(Dispatchers.IO) {
-                runCatching { context.assets.open(it).use { s -> BitmapFactory.decodeStream(s)?.asImageBitmap() } }.getOrNull()
-            }
+fun rememberAssetBitmap(path: String?, maxPixels: Int = 2048): ImageBitmap? {
+    if (path == null) return null
+    val assets = LocalContext.current.assets
+    val key = "$path@$maxPixels"
+    val bitmap by produceState(initialValue = bitmapCache[key], key) {
+        if (value == null) {
+            value = withContext(Dispatchers.IO) { runCatching { assets.decode(path, maxPixels) }.getOrNull() }
+                ?.also { bitmapCache.put(key, it) }
         }
     }
     return bitmap
 }
 
+private fun AssetManager.decode(path: String, maxPixels: Int): ImageBitmap? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    open(path).use { BitmapFactory.decodeStream(it, null, bounds) }
+    var sample = 1
+    while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxPixels) sample *= 2
+    val options = BitmapFactory.Options().apply { inSampleSize = sample }
+    return open(path).use { BitmapFactory.decodeStream(it, null, options) }?.asImageBitmap()
+}
+
 @Composable
 fun Avatar(asset: String?, name: String, size: Dp, modifier: Modifier = Modifier) {
-    val bitmap = rememberAssetBitmap(asset)
+    val bitmap = rememberAssetBitmap(asset, maxPixels = 256)
     if (bitmap != null) {
         Image(bitmap, contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier.size(size).clip(CircleShape))
     } else {

@@ -11,15 +11,67 @@
     <string name="loading">Loading…</string>
     <string name="error_generic">Something went wrong: %1$s</string>
 
-    <string name="library_title">Library</string>
+    <string name="percent">%1$d%%</string>
     <string name="library_empty_title">No books yet</string>
     <string name="library_empty_body">Add books under content/books and authors under content/authors, then rebuild the app. Everything is compiled into the APK and works offline.</string>
+    <string name="library_continue_reading">Continue reading</string>
+    <string name="library_continue">Continue</string>
+    <string name="library_no_matches">No books match this filter.</string>
+    <string name="library_show_all">Show all books</string>
+    <string name="library_sort">Sort by</string>
+    <plurals name="library_count">
+        <item quantity="one">%1$d book</item>
+        <item quantity="other">%1$d books</item>
+    </plurals>
+    <string name="filter_all">All</string>
+    <string name="filter_in_progress">In progress</string>
+    <string name="filter_completed">Completed</string>
+    <string name="filter_unread">Unread</string>
+    <string name="sort_recently_read">Recently read</string>
+    <string name="sort_title">Title</string>
+    <string name="sort_progress">Progress</string>
+    <string name="sort_reading_time">Reading time</string>
+    <string name="sort_recently_updated">Recently updated</string>
+    <string name="stat_streak">day streak</string>
+    <plurals name="stat_started">
+        <item quantity="one">book started</item>
+        <item quantity="other">books started</item>
+    </plurals>
+    <plurals name="stat_completed">
+        <item quantity="one">book completed</item>
+        <item quantity="other">books completed</item>
+    </plurals>
+    <plurals name="stat_sections">
+        <item quantity="one">section completed</item>
+        <item quantity="other">sections completed</item>
+    </plurals>
+    <plurals name="stat_solved">
+        <item quantity="one">question solved</item>
+        <item quantity="other">questions solved</item>
+    </plurals>
+
     <string name="book_stats">%1$d chapters · %2$d sections · %3$d min read</string>
     <string name="book_progress">%1$d%% complete</string>
     <string name="book_not_found">This book is not part of this build.</string>
     <string name="book_contents">Contents</string>
     <string name="book_continue">Continue reading</string>
     <string name="book_start">Start reading</string>
+    <string name="book_next_unread">Next unread section</string>
+    <string name="book_expand_all">Expand all</string>
+    <string name="book_collapse_all">Collapse all</string>
+    <string name="book_hide_contents">Hide contents for focused reading</string>
+    <string name="book_show_contents">Show contents</string>
+    <string name="chapter_expanded">Expanded</string>
+    <string name="chapter_collapsed">Collapsed</string>
+    <plurals name="book_chapters">
+        <item quantity="one">%1$d chapter</item>
+        <item quantity="other">%1$d chapters</item>
+    </plurals>
+    <plurals name="book_sections">
+        <item quantity="one">%1$d section</item>
+        <item quantity="other">%1$d sections</item>
+    </plurals>
+    <string name="book_minutes">%1$d min read</string>
     <string name="book_published">Published %1$s</string>
     <string name="book_updated">Updated %1$s</string>
     <string name="book_select_section">Select a section to start reading.</string>
@@ -27,12 +79,27 @@
     <string name="section_minutes">%1$d min</string>
     <string name="section_previous">Previous</string>
     <string name="section_next">Next</string>
+    <string name="section_next_section">Next section</string>
+    <string name="section_not_found">This section is not part of this build.</string>
+    <plurals name="section_complete_body">
+        <item quantity="one">You solved its only question.</item>
+        <item quantity="other">You solved all %1$d questions.</item>
+    </plurals>
+    <string name="reader_scroll_to_top">Scroll to top</string>
+    <string name="reader_progress">Reading progress in this section</string>
+    <string name="image_zoom">Zoom image</string>
+    <string name="celebrate_section">Section complete!</string>
+    <string name="celebrate_book">Book complete: %1$s</string>
     <string name="share_progress_qr">Share progress via QR</string>
 
     <string name="quiz_title">Check your understanding</string>
     <string name="quiz_check">Check answer</string>
     <string name="quiz_try_again">Try again</string>
+    <string name="quiz_practice_again">Practice again</string>
     <string name="quiz_show_answer">Show answer</string>
+    <string name="quiz_explanation">Explanation</string>
+    <string name="quiz_show_explanation">Show explanation</string>
+    <string name="quiz_hide_explanation">Hide explanation</string>
     <string name="quiz_correct">Correct!</string>
     <string name="quiz_incorrect">Not quite. Try again or reveal the answer.</string>
     <string name="quiz_select_one">Select one answer</string>
@@ -46,9 +113,19 @@
     <string name="search_kind_book">Book</string>
     <string name="search_kind_chapter">Chapter</string>
     <string name="search_kind_section">Section</string>
+    <string name="search_filter_books">Books</string>
+    <string name="search_filter_chapters">Chapters</string>
+    <string name="search_filter_sections">Sections</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_recent">Recent searches</string>
+    <string name="search_clear_all">Clear all</string>
+    <string name="search_forget">Remove “%1$s” from recent searches</string>
+    <plurals name="search_count">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
 
-    <string name="settings_appearance">Appearance</string>
-    <string name="settings_theme">Theme</string>
+    <string name="settings_appearance">Appearance &amp; reading</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
@@ -56,7 +133,24 @@
     <string name="theme_solarized_light">Solarized Light</string>
     <string name="theme_solarized_dark">Solarized Dark</string>
     <string name="theme_high_contrast">High Contrast</string>
+    <string name="settings_font">Reader font</string>
+    <string name="font_sans">Sans</string>
+    <string name="font_serif">Serif</string>
+    <string name="settings_font_size">Text size</string>
+    <string name="settings_line_spacing">Line spacing</string>
+    <string name="spacing_compact">Compact</string>
+    <string name="spacing_comfortable">Comfortable</string>
+    <string name="spacing_airy">Airy</string>
+    <string name="settings_preview_title">A page from your book</string>
+    <string name="settings_preview_body">Long chapters should feel effortless. Pick the size, font and spacing your eyes like best.</string>
+    <string name="settings_reduce_motion">Reduce motion</string>
+    <string name="settings_reduce_motion_summary">Use calm fades instead of sparks, slides and shakes.</string>
     <string name="settings_feedback">Feedback</string>
+    <string name="settings_preview_cues">Preview cues</string>
+    <string name="cue_tap">Tap</string>
+    <string name="cue_correct">Correct</string>
+    <string name="cue_incorrect">Incorrect</string>
+    <string name="cue_celebrate">Celebration</string>
     <string name="settings_sound">Sound effects</string>
     <string name="settings_sound_summary">Short cues for taps and quiz answers. Muted in silent and Do Not Disturb modes.</string>
     <string name="settings_haptics">Haptic feedback</string>
@@ -72,19 +166,52 @@
     <string name="settings_qr_scan">Scan a progress QR code</string>
     <string name="settings_qr_summary">Air-gapped transfer between two devices. No network involved.</string>
     <string name="settings_pick_book">Choose a book</string>
-    <string name="settings_no_books">There are no books in this build.</string>
+    <string name="settings_no_progress">No reading progress on this device yet.</string>
+    <plurals name="library_questions">
+        <item quantity="one">%1$d quiz question</item>
+        <item quantity="other">%1$d quiz questions</item>
+    </plurals>
+    <string name="settings_licenses">License, source code and components</string>
+    <plurals name="summary_books">
+        <item quantity="one">%1$d book started</item>
+        <item quantity="other">%1$d books started</item>
+    </plurals>
+    <plurals name="summary_sections">
+        <item quantity="one">%1$d section completed</item>
+        <item quantity="other">%1$d sections completed</item>
+    </plurals>
+    <plurals name="summary_questions">
+        <item quantity="one">%1$d question solved</item>
+        <item quantity="other">%1$d questions solved</item>
+    </plurals>
     <string name="export_done">Backup saved.</string>
     <string name="export_failed">Could not save the backup: %1$s</string>
+    <string name="share_no_receiver">No installed app can receive the backup.</string>
     <string name="share_chooser">Share Terlingua progress</string>
 
     <string name="import_title">Import progress</string>
     <string name="import_merge">Merge</string>
     <string name="import_replace">Replace</string>
+    <string name="import_replace_instead">Replace local progress instead…</string>
+    <string name="import_replace_title">Replace local progress?</string>
+    <string name="import_keep">Keep my progress</string>
     <string name="import_merge_explained">Merge keeps every correct answer from both devices and is always safe.</string>
-    <string name="import_replace_explained">Replace overwrites local progress for the books in this file.</string>
+    <string name="import_replace_explained">Your progress on this device for the books in this file will be erased and replaced. This cannot be undone.</string>
     <string name="import_nothing_new">Nothing new to import — this device already has all of this progress.</string>
-    <string name="import_book_line">+%1$d visited · +%2$d correct · %3$d selection changes</string>
-    <string name="import_book_lost">Replace would remove %1$d correct answers</string>
+    <string name="import_visited">+%1$d visited</string>
+    <string name="import_correct">+%1$d correct</string>
+    <plurals name="import_changes">
+        <item quantity="one">%1$d change</item>
+        <item quantity="other">%1$d changes</item>
+    </plurals>
+    <plurals name="import_book_lost">
+        <item quantity="one">%1$d correct answer would be lost</item>
+        <item quantity="other">%1$d correct answers would be lost</item>
+    </plurals>
+    <plurals name="import_unknown_warning">
+        <item quantity="one">%1$d book is not in this build. Its progress is kept and appears once the book is added.</item>
+        <item quantity="other">%1$d books are not in this build. Their progress is kept and appears once the books are added.</item>
+    </plurals>
     <string name="import_new_book">new on this device</string>
     <string name="import_unknown_book">not in this build</string>
     <string name="import_done">Progress imported.</string>
@@ -92,6 +219,14 @@
 
     <string name="qr_title">Progress QR code</string>
     <string name="qr_instructions">On the other device open Settings → Scan a progress QR code.</string>
+    <string name="qr_size">%1$.1f / %2$.1f KB used</string>
+    <plurals name="qr_questions">
+        <item quantity="one">%1$d answered question</item>
+        <item quantity="other">%1$d answered questions</item>
+    </plurals>
+    <string name="qr_scan_hint">Line up the code inside the frame. It is read on this device only.</string>
+    <string name="qr_torch_on">Turn on flashlight</string>
+    <string name="qr_torch_off">Turn off flashlight</string>
     <string name="qr_no_progress">No progress for this book yet.</string>
     <string name="qr_too_large">This book\'s progress is too large for a single QR code. Use “Share backup” instead.</string>
     <string name="qr_scan_title">Scan progress QR</string>
@@ -107,5 +242,7 @@
     <string name="about_third_party">Open-source components</string>
     <string name="author_social_links">Links</string>
     <string name="code_copy">Copy</string>
-    <string name="code_copied">Copied</string>
+    <string name="code_copied">Copied!</string>
+    <string name="code_wrap">Wrap lines</string>
+    <string name="code_plain_text">text</string>
 </resources>

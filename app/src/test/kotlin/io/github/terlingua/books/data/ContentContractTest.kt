@@ -80,6 +80,15 @@ class ContentContractTest {
     }
 
     @Test
+    fun ftsSearchCanBeLimitedToOneKind() = withDb(fixture("terlingua.fixtureDb")) { db ->
+        val query = SearchQuery.toFts("sample")!!
+        fun kinds(kind: String) = db.rows(ContentSql.SEARCH_BY_KIND, query, kind) { it.getString(1) }
+        assertEquals(listOf("book"), kinds("book"))
+        assertTrue(kinds("section").all { it == "section" })
+        assertTrue(db.rows(ContentSql.SEARCH_BY_KIND, SearchQuery.toFts("zebra")!!, "book") { it.getString(1) }.isEmpty())
+    }
+
+    @Test
     fun emptyContentStillYieldsAValidDatabase() = withDb(fixture("terlingua.emptyFixtureDb")) { db ->
         assertTrue(db.rows(ContentSql.BOOKS) { it.getString(1) }.isEmpty())
         assertTrue(db.rows(ContentSql.SEARCH, "\"anything\"*") { it.getString(1) }.isEmpty())

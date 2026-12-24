@@ -7,7 +7,7 @@ interface BookRepository {
     suspend fun sectionsByBook(): Map<String, List<SectionRef>>
     suspend fun toc(bookSlug: String): BookToc?
     suspend fun section(sectionKey: String): SectionContent?
-    suspend fun search(query: String): List<SearchHit>
+    suspend fun search(query: String, kind: SearchHit.Kind? = null): List<SearchHit>
 }
 
 interface ProgressRepository {
@@ -23,9 +23,9 @@ interface ProgressRepository {
 
 interface SettingsRepository {
     val settings: Flow<Settings>
-    suspend fun setTheme(theme: ThemeMode)
-    suspend fun setSound(enabled: Boolean)
-    suspend fun setHaptics(enabled: Boolean)
+
+    /** Atomically replaces the stored settings with the result of [transform]. */
+    suspend fun update(transform: (Settings) -> Settings)
 }
 
 enum class ImportMode { Merge, Replace }

@@ -8,13 +8,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
-import java.time.LocalDate
-import java.time.ZoneOffset
+import java.time.Instant
 
 /** Storage Access Framework and FileProvider I/O for portable progress files. */
-class ProgressFiles(private val context: Context) {
+class ProgressFiles(private val context: Context, private val clock: () -> Instant = Instant::now) {
 
-    fun suggestedName(): String = "terlingua-${LocalDate.now(ZoneOffset.UTC)}${ProgressBackup.FILE_SUFFIX}"
+    fun suggestedName(): String = ProgressBackup.fileName(clock())
 
     suspend fun write(uri: Uri, text: String) = withContext(Dispatchers.IO) {
         val stream = context.contentResolver.openOutputStream(uri, "wt") ?: throw IOException("Cannot open $uri")

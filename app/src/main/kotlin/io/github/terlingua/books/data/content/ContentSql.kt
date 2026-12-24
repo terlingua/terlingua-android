@@ -30,14 +30,20 @@ object ContentSql {
         WHERE s.key = ?"""
 
     /** Highlight markers char(2)/char(3) match SearchHit.HIGHLIGHT_START/END. */
-    const val SEARCH = """
+    private const val SEARCH_SELECT = """
         SELECT search_index.kind, b.slug, b.title, s.key,
                highlight(search_index, 0, char(2), char(3)),
                snippet(search_index, 1, char(2), char(3), '…', 12)
         FROM search_index
         JOIN books b ON b.id = search_index.book_id
         LEFT JOIN sections s ON s.id = search_index.section_id
-        WHERE search_index MATCH ?
+        WHERE search_index MATCH ?"""
+
+    private const val SEARCH_ORDER = """
         ORDER BY bm25(search_index, 4.0, 1.0)
         LIMIT 50"""
+
+    const val SEARCH = "$SEARCH_SELECT $SEARCH_ORDER"
+
+    const val SEARCH_BY_KIND = "$SEARCH_SELECT AND search_index.kind = ? $SEARCH_ORDER"
 }

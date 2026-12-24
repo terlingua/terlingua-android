@@ -8,21 +8,28 @@ import android.media.SoundPool
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
-import io.github.terlingua.books.R
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import java.io.File
+import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 
-enum class FeedbackEvent { Tap, Toggle, Correct, Incorrect }
-
 /**
- * Plays tiny bundled sonification cues. Sounds are only played while the app is in the foreground
+ * Plays synthesised sonification cues. Sounds are only played while the app is in the foreground
  * (Android 17 restricts background audio) and never in silent, vibrate or Do Not Disturb modes.
  */
-class FeedbackPlayer(context: Context) : DefaultLifecycleObserver {
+class FeedbackPlayer(
+    context: Context,
+    scope: CoroutineScope = CoroutineScope(Dispatchers.IO),
+) : FeedbackChannel, DefaultLifecycleObserver {
     private val audio = context.getSystemService(AudioManager::class.java)
     private val notifications = context.getSystemService(NotificationManager::class.java)
+    private val directory = File(context.cacheDir, "sfx")
+    private val sounds = ConcurrentHashMap<FeedbackEvent, Int>()
     private val loaded = ConcurrentHashMap.newKeySet<Int>()
     private val pool = SoundPool.Builder()
-        .setMaxStreams(2)
+        .setMaxStreams(3)
         .setAudioAttributes(
             AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
@@ -32,17 +39,11 @@ class FeedbackPlayer(context: Context) : DefaultLifecycleObserver {
         .build()
         .apply { setOnLoadCompleteListener { _, id, status -> if (status == 0) loaded += id } }
 
-    private val sounds = mapOf(
-        FeedbackEvent.Tap to pool.load(context, R.raw.feedback_tap, 1),
-        FeedbackEvent.Toggle to pool.load(context, R.raw.feedback_toggle, 1),
-        FeedbackEvent.Correct to pool.load(context, R.raw.feedback_correct, 1),
-        FeedbackEvent.Incorrect to pool.load(context, R.raw.feedback_incorrect, 1),
-    )
-
     @Volatile private var foreground = false
 
     init {
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+        scope.launch { loadCues() }
     }
 
     override fun onStart(owner: LifecycleOwner) {
@@ -55,11 +56,35 @@ class FeedbackPlayer(context: Context) : DefaultLifecycleObserver {
         pool.autoPause()
     }
 
-    fun play(event: FeedbackEvent) {
+    override fun perform(event: FeedbackEvent) {
         if (!foreground || !audibleNow()) return
         val id = sounds[event]?.takeIf { it in loaded } ?: return
-        val volume = if (event == FeedbackEvent.Tap || event == FeedbackEvent.Toggle) 0.35f else 0.6f
+        val volume = event.volume()
         pool.play(id, volume, volume, 1, 0, 1f)
+    }
+
+    private fun loadCues() {
+        directory.mkdirs()
+        val names = FeedbackEvent.entries.associateWith(ToneSynthesizer::fileName)
+        directory.listFiles()?.filterNot { it.name in names.values }?.forEach(File::delete)
+        names.forEach { (event, name) ->
+            try {
+                val file = File(directory, name)
+                if (!file.isFile) {
+                    val partial = File(directory, "$name.tmp").apply { writeBytes(ToneSynthesizer.wav(event)) }
+                    if (!partial.renameTo(file)) return@forEach
+                }
+                sounds[event] = pool.load(file.path, 1)
+            } catch (_: IOException) {
+                sounds.remove(event)
+            }
+        }
+    }
+
+    private fun FeedbackEvent.volume(): Float = when (this) {
+        FeedbackEvent.Tap, FeedbackEvent.Toggle -> 0.35f
+        FeedbackEvent.Copy, FeedbackEvent.Reveal -> 0.45f
+        else -> 0.6f
     }
 
     private fun audibleNow(): Boolean {

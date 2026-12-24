@@ -1,6 +1,10 @@
 package io.github.terlingua.books.domain
 
 import kotlinx.serialization.Serializable
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /** Portable `.terlingua-progress.json` document. Timestamps are epoch milliseconds (UTC). */
 @Serializable
@@ -15,6 +19,10 @@ data class ProgressBackup(
         const val FORMAT = "terlingua-progress"
         const val FILE_SUFFIX = ".terlingua-progress.json"
         const val MIME_TYPE = "application/json"
+        private val FILE_STAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd-HH-mm-ss", Locale.ROOT).withZone(ZoneOffset.UTC)
+
+        /** UTC second precision keeps several backups made on the same day apart. */
+        fun fileName(at: Instant): String = "terlingua-${FILE_STAMP.format(at)}$FILE_SUFFIX"
     }
 }
 
@@ -26,6 +34,8 @@ data class BookProgress(
     val updatedAt: Long,
     val sections: List<SectionProgress> = emptyList(),
 ) {
+    val isStarted: Boolean get() = lastSectionKey != null || sections.any { it.firstVisitedAt != null || it.questions.isNotEmpty() }
+
     fun section(key: String): SectionProgress? = sections.firstOrNull { it.key == key }
 }
 

@@ -76,8 +76,33 @@ data class SearchHit(
 
 enum class ThemeMode { System, Light, Dark, Sepia, SolarizedLight, SolarizedDark, HighContrast }
 
+enum class ReaderFont { Sans, Serif }
+
+enum class LineSpacing { Compact, Comfortable, Airy }
+
 data class Settings(
     val theme: ThemeMode = ThemeMode.System,
     val sound: Boolean = true,
     val haptics: Boolean = true,
-)
+    val reduceMotion: Boolean = false,
+    val fontScale: Float = 1f,
+    val readerFont: ReaderFont = ReaderFont.Sans,
+    val lineSpacing: LineSpacing = LineSpacing.Comfortable,
+    val recentSearches: List<String> = emptyList(),
+) {
+    fun withRecentSearch(query: String): Settings {
+        val term = query.trim().replace(WHITESPACE, " ")
+        if (term.isEmpty()) return this
+        val rest = recentSearches.filterNot { it.equals(term, ignoreCase = true) }
+        return copy(recentSearches = (listOf(term) + rest).take(MAX_RECENT_SEARCHES))
+    }
+
+    fun withoutRecentSearch(query: String): Settings = copy(recentSearches = recentSearches - query)
+
+    companion object {
+        const val MIN_FONT_SCALE = 0.85f
+        const val MAX_FONT_SCALE = 1.40f
+        const val MAX_RECENT_SEARCHES = 10
+        private val WHITESPACE = Regex("\\s+")
+    }
+}

@@ -1,6 +1,5 @@
 package io.github.terlingua.books.ui.about
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -33,8 +32,8 @@ private val components = listOf(
     Component("AndroidX: Navigation 3, Room 3, SQLite, DataStore, CameraX", "Apache-2.0"),
     Component("SQLite (bundled, with FTS5)", "Public Domain"),
     Component("ZXing core", "Apache-2.0"),
-    Component("Material icons", "Apache-2.0"),
-    Component("Sound cues (original, generated for this project)", "AGPL-3.0-only"),
+    Component("Material icons (core set)", "Apache-2.0"),
+    Component("Sound cues, line icons and book covers (original, drawn or synthesised on the device)", "AGPL-3.0-only"),
     Component("commonmark-java (build time)", "BSD-2-Clause"),
     Component("SnakeYAML Engine (build time)", "Apache-2.0"),
     Component("SQLite JDBC (build time)", "Apache-2.0"),
@@ -58,10 +57,10 @@ fun AboutScreen(onBack: () -> Unit) {
             }
             item {
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.about_source)) },
+                    onClick = rememberFeedbackClick { runCatching { uriHandler.openUri(SOURCE_URL) } },
+                    modifier = Modifier.focusRing(),
                     supportingContent = { Text(SOURCE_URL) },
-                    modifier = Modifier.focusRing().clickable(onClick = rememberFeedbackClick { runCatching { uriHandler.openUri(SOURCE_URL) } }),
-                )
+                ) { Text(stringResource(R.string.about_source)) }
             }
             item {
                 Text(
@@ -71,7 +70,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 )
             }
             items(components) { c ->
-                ListItem(headlineContent = { Text(c.name) }, supportingContent = { Text(c.license) })
+                ListItem(supportingContent = { Text(c.license) }) { Text(c.name) }
             }
         }
     }

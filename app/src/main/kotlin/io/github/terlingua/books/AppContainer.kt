@@ -13,6 +13,7 @@ import io.github.terlingua.books.data.settings.DataStoreSettingsRepository
 import io.github.terlingua.books.domain.BookRepository
 import io.github.terlingua.books.domain.ProgressRepository
 import io.github.terlingua.books.domain.SettingsRepository
+import io.github.terlingua.books.feedback.AndroidHaptics
 import io.github.terlingua.books.feedback.FeedbackPlayer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,7 +38,9 @@ class AppContainer(context: Context) {
 
     val files = ProgressFiles(app)
 
-    val feedback = FeedbackPlayer(app)
+    val sounds = FeedbackPlayer(app)
+
+    val haptics = AndroidHaptics(app)
 
     /** Progress documents received from other apps (share sheet, file managers) awaiting review. */
     val incomingImports = MutableStateFlow<String?>(null)

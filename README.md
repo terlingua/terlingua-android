@@ -12,11 +12,14 @@ Android PCs.
 ## Features
 
 - **100% Offline & Private** — Zero network permissions (`INTERNET`, `ACCESS_NETWORK_STATE`, and `ACCESS_LOCAL_NETWORK` are stripped from the merged manifest with `tools:node="remove"` and CI fails if any reappear); all books, authors, avatars, code highlighting, and quizzes are compiled into the APK at build time
-- **Offline Full-Text Search** — Instant SQLite FTS5 search across all books, chapters, and sections
-- **Interactive MCQs** — Single-answer (radio) and multiple-answer (checkbox) quizzes with immediate evaluation, retry, "Show answer", Markdown explanations, and sticky completion state
+- **Library Dashboard** — "Continue reading" card, study stats and day streak, filters by status or tag, five sort orders, and procedurally drawn covers for books without an image
+- **Offline Full-Text Search** — Instant SQLite FTS5 search across all books, chapters, and sections, with type filters, highlighted matches, and recent searches
+- **Comfortable Reader** — Text size, Sans/Serif font and line spacing settings, reading progress strip, callouts for notes, tips and warnings, copy and wrap buttons on code, zoomable images, and a focus mode that hides the contents pane on large screens
+- **Interactive MCQs** — Single-answer (radio) and multiple-answer (checkbox) quizzes with immediate evaluation, retry, "Show answer", Markdown explanations, sticky completion state, and a celebration when a section or book is finished
 - **Adaptive Multi-Device UI** — Material 3 `ListDetailPaneScaffold` adapts seamlessly to phones, foldables, tablets, and desktop/Chromebook windows with full keyboard and mouse support
-- **Themes** — System, Light, Dark, Sepia, Solarized Light, Solarized Dark, and High Contrast
-- **Multisensory Feedback** — Material 3 visual ripples alongside optional haptic feedback and lightweight `SoundPool` audio cues (configurable in Settings and respectful of silent/DND mode)
+- **Themes** — System, Light, Dark, Sepia, Solarized Light, Solarized Dark, and High Contrast, picked from live preview swatches
+- **Multisensory Feedback** — Visual press effects alongside optional haptics and procedurally synthesised sound cues (configurable in Settings and respectful of silent/DND mode)
+- **Reduce Motion** — A setting, also applied when system animations are off, that replaces slides, shakes and sparks with short fades
 - **Offline Progress Backup & Sharing** — Export/import portable `.terlingua-progress.json` files (`schemaVersion = 1`) via Android Share Sheet (messaging apps, email, Bluetooth, Quick Share, USB, Syncthing) or Storage Access Framework, plus air-gapped QR code transfer with conflict-free merging
 - **Automated Releases** — Every push to `main` builds and signs a universal APK and publishes a full GitHub Release for Obtainium
 - **About & Licenses** — In-app screen listing the AGPLv3 license, source link and every bundled component
@@ -71,17 +74,30 @@ The build works with an empty `content/books/` (the app shows an empty state). T
   copies referenced images. Output is wired in with `variant.sources.assets.addGeneratedSourceDirectory`,
   so nothing generated is committed.
 - **`app/`** — single-activity Compose app. `domain/` (models, `BookProgress` schema v1, merge/codec
-  logic), `data/` (bundled-SQLite content reader, Room 3 progress store, DataStore settings, SAF/FileProvider
-  I/O), `ui/` (Navigation 3 destinations, `ViewModel` + `StateFlow` per screen), `feedback/` (central
-  ripple + haptic + `SoundPool` feedback).
+  logic, study stats, callout detection), `data/` (bundled-SQLite content reader, Room 3 progress store,
+  DataStore settings, SAF/FileProvider I/O), `ui/` (Navigation 3 destinations, `ViewModel` + `StateFlow` per
+  screen, `ui/components/` for shared icons, covers and celebrations), `feedback/` (`FeedbackEvent` cues
+  delivered through the `FeedbackPlayer` sound and `AndroidHaptics` vibration channels).
+- Icons beyond the core Material set are small vector paths in `ui/components/Icons.kt`; fonts are the system
+  Sans, Serif and Monospace families.
 - The content database is opened with the **bundled SQLite driver** so FTS5 is available on every API level.
 
 ## Keyboard, mouse and large screens
 
 - Tablets, unfolded foldables, Chromebooks and desktop windows show the table of contents and the
   reader side by side (`NavigableListDetailPaneScaffold`); state survives folding and resizing.
-- `Esc` goes back, `←`/`→` move between sections in the reader, `Tab` moves focus with visible focus rings,
-  and mouse hover/wheel work everywhere. No orientation or aspect-ratio locks are declared.
+- The pane button in the reader's top bar hides the table of contents for distraction-free reading.
+- Mouse hover and wheel work everywhere. No orientation or aspect-ratio locks are declared.
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift+Tab` | Move focus, shown with a focus ring |
+| `Enter` / `Space` | Activate the focused control |
+| `Esc` | Leave focus mode, otherwise go back |
+| `←` / `→` | Previous / next section in the reader |
+| `Page Down` / `Page Up`, `Space` / `Shift+Space` | Scroll the reader by a page |
+| `Home` / `End` | Jump to the start / end of the section |
+| `1`–`9` | Pick an option of the focused question |
 
 ## Content Format
 
@@ -173,6 +189,8 @@ Markdown body…
 - `type` is inferred when omitted: more than one `correct: true` option implies `multiple`.
 - Set `type: multiple` explicitly to show checkboxes even when only one option is correct.
 - Prompts, options, and explanations support Markdown (inline code, emphasis, links).
+- A blockquote that opens with a bold label is shown as a callout: `> **Tip:** …`. Recognised labels are Note,
+  Info, Tip, Rule of thumb, Warning, Caution, Important and Key takeaway(s); other quotes stay plain.
 - Reader progress is keyed on question and option IDs—keep IDs stable once published.
 - Invalid content (no correct option, fewer than 2 options, unnumbered files, missing `chapter.yml`, malformed YAML, duplicate IDs) fails the Gradle build with a clear error list.
 - Quote option text that YAML would parse as booleans, numbers, or null (`"Yes"`, `"50"`), and avoid `yes`, `no`, `true`, `false`, and `null` as IDs.
@@ -181,8 +199,11 @@ Markdown body…
 
 - A section is complete once every question has been answered correctly, or—if it has no questions—once it has been opened.
 - Progress is stored locally on device using the `BookProgress` v1 schema (`schemaVersion = 1`).
+- Study stats are derived from that progress; nothing extra is recorded. The streak counts consecutive days with
+  stored activity, so it can read low when a section is revisited, because only its latest visit is kept.
 - **Share / Backup:** Export a `.terlingua-progress.json` file via the Android Share Sheet (works over Signal, WhatsApp, Telegram, Email, Bluetooth, Quick Share, Syncthing, or local Files via Storage Access Framework).
-- **QR Transfer:** Transfer a single book's progress air-gapped between two devices using a compressed QR code (open-source ZXing + CameraX; no Google Play Services).
+- Exported files are named with the UTC time, for example `terlingua-2026-12-23-18-30-05.terlingua-progress.json`.
+- **QR Transfer:** Transfer a single book's progress air-gapped between two devices using a compressed QR code (open-source ZXing + CameraX; no Google Play Services). The code is shown at full screen brightness with a capacity meter; the scanner has a viewfinder and a torch button.
 - **Conflict-Free Merge:** Imports default to a safe merge (`answeredCorrectly` is sticky via logical OR, earliest `firstVisitedAt` is preserved, and newest `updatedAt` wins for last-visited location), with a preview diff before applying and an optional Replace mode.
 
 ## Releases & Obtainium
@@ -232,12 +253,20 @@ bash export.sh -- app/src              # narrow with git pathspecs
 bash export.sh -f -o /tmp/book.txt -- content/books/my-book   # explicitly include full text of one book
 ```
 
-## Feedback settings
+## Feedback, sound and haptics
 
-Buttons and quiz answers combine Material ripples, haptics (`HapticFeedbackType`, honouring the system
-touch-feedback setting) and tiny bundled WAV cues played through `SoundPool`. Sound and haptics can be
-toggled independently in Settings; sounds never play in silent, vibrate or Do Not Disturb modes, or while
-the app is in the background.
+Every interaction reports a `FeedbackEvent` (tap, toggle, copy, reveal, correct, incorrect, section complete,
+success), delivered through two independent channels:
+
+- **Sound** — `ToneSynthesizer` renders short bell-like cues in code, so the repository ships no audio files.
+  They are written once to `cacheDir/sfx/` and played through `SoundPool`. Raise `ToneSynthesizer.VERSION`
+  after changing a cue to refresh cached copies. Sounds never play in silent, vibrate or Do Not Disturb modes,
+  or while the app is in the background.
+- **Haptics** — `AndroidHaptics` uses composed primitives where the device supports them, then predefined
+  effects (API 29+), then waveforms, and honours the system touch-feedback setting. This is why the app
+  requests the `VIBRATE` permission.
+
+Both can be switched off separately in Settings, which also has preview buttons for the main cues.
 
 ## Technology & Licensing
 

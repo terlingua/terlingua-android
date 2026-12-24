@@ -82,16 +82,13 @@ class ContentBookRepository(private val db: ContentDatabase) : BookRepository {
         }.firstOrNull()
     }
 
-    override suspend fun search(query: String): List<SearchHit> {
+    override suspend fun search(query: String, kind: SearchHit.Kind?): List<SearchHit> {
         val fts = SearchQuery.toFts(query) ?: return emptyList()
+        val sql = if (kind == null) ContentSql.SEARCH else ContentSql.SEARCH_BY_KIND
         return db.read { c ->
-            c.query(ContentSql.SEARCH, { bindText(1, fts) }) { st ->
+            c.query(sql, { bindText(1, fts); kind?.let { bindText(2, it.id()) } }) { st ->
                 SearchHit(
-                    kind = when (st.getText(0)) {
-                        "book" -> SearchHit.Kind.Book
-                        "chapter" -> SearchHit.Kind.Chapter
-                        else -> SearchHit.Kind.Section
-                    },
+                    kind = SearchHit.Kind.entries.firstOrNull { it.id() == st.getText(0) } ?: SearchHit.Kind.Section,
                     bookSlug = st.getText(1),
                     bookTitle = st.getText(2),
                     sectionKey = st.textOrNull(3),
@@ -100,6 +97,12 @@ class ContentBookRepository(private val db: ContentDatabase) : BookRepository {
                 )
             }
         }
+    }
+
+    private fun SearchHit.Kind.id(): String = when (this) {
+        SearchHit.Kind.Book -> "book"
+        SearchHit.Kind.Chapter -> "chapter"
+        SearchHit.Kind.Section -> "section"
     }
 
     private fun sectionRef(st: androidx.sqlite.SQLiteStatement, offset: Int) = SectionRef(
