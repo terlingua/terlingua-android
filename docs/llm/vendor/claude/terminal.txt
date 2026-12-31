@@ -598,3 +598,203 @@ notifications
 
 
 
+kushal@fedora:~/src/kotlin/terlingua-android$ cd ~/src/kotlin/terlingua-android/; time bash export.sh > docs/llm/vendor/claude/output.txt; time ./gradlew wrapper --gradle-version 9.9.4 --warning-mode all; time ./gradlew -p build-logic test; time ./gradlew :app:testDebugUnitTest; time ./gradlew :app:assembleDebug;
+Wrote /home/kushal/src/kotlin/terlingua-android/docs/llm/dump.txt: 727440 bytes, ~181860 tokens
+  git-tracked files in tree: 2411
+  exported text files: 147, content files (tree only): 2243, path only: 2
+  largest exported:
+       34520  LICENSE
+       20319  build-logic/src/main/kotlin/io/github/terlingua/build/content/SyntaxHighlighter.kt
+       17731  app/src/main/kotlin/io/github/terlingua/books/ui/theme/Theme.kt
+       15917  app/src/main/kotlin/io/github/terlingua/books/ui/reader/QuizCard.kt
+       15849  app/src/main/kotlin/io/github/terlingua/books/ui/reader/SectionReader.kt
+       15426  README.md
+       15191  build-logic/src/main/kotlin/io/github/terlingua/build/content/ContentLoader.kt
+       14345  app/src/main/res/values/strings.xml
+       13365  app/src/main/kotlin/io/github/terlingua/books/ui/book/TableOfContents.kt
+       13067  app/src/main/kotlin/io/github/terlingua/books/ui/search/SearchScreen.kt
+
+real	0m2.599s
+user	0m1.275s
+sys	0m1.409s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 475ms
+1 actionable task: 1 up-to-date
+Configuration cache entry reused.
+
+real	0m0.535s
+user	0m0.991s
+sys	0m0.137s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 590ms
+8 actionable tasks: 1 executed, 7 up-to-date
+Configuration cache entry reused.
+
+real    0m0.648s
+user    0m0.982s
+sys	0m0.124s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 566ms
+37 actionable tasks: 37 up-to-date
+Configuration cache entry reused.
+
+real    0m0.616s
+user    0m0.898s
+sys	0m0.130s
+Reusing configuration cache.
+
+BUILD SUCCESSFUL in 504ms
+40 actionable tasks: 40 up-to-date
+Configuration cache entry reused.
+
+real    0m0.565s
+user    0m0.931s
+sys	0m0.107s
+kushal@fedora:~/src/kotlin/terlingua-android$ cd ~/src/kotlin/terlingua-android/; time bash export.sh > docs/llm/vendor/claude/output.txt; time ./gradlew wrapper --gradle-version 9.9.4 --warning-mode all; time ./gradlew -p build-logic test; time ./gradlew :app:testDebugUnitTest; time ./gradlew :app:assembleDebug;
+Wrote /home/kushal/src/kotlin/terlingua-android/docs/llm/dump.txt: 728684 bytes, ~182171 tokens
+  git-tracked files in tree: 2414
+  exported text files: 147, content files (tree only): 2243, path only: 2
+  largest exported:
+       34520  LICENSE
+       20319  build-logic/src/main/kotlin/io/github/terlingua/build/content/SyntaxHighlighter.kt
+       17731  app/src/main/kotlin/io/github/terlingua/books/ui/theme/Theme.kt
+       15936  README.md
+       15917  app/src/main/kotlin/io/github/terlingua/books/ui/reader/QuizCard.kt
+       15849  app/src/main/kotlin/io/github/terlingua/books/ui/reader/SectionReader.kt
+       15191  build-logic/src/main/kotlin/io/github/terlingua/build/content/ContentLoader.kt
+       14345  app/src/main/res/values/strings.xml
+       13365  app/src/main/kotlin/io/github/terlingua/books/ui/book/TableOfContents.kt
+       13067  app/src/main/kotlin/io/github/terlingua/books/ui/search/SearchScreen.kt
+
+real	0m2.622s
+user	0m1.217s
+sys	0m1.490s
+Calculating task graph as configuration cache cannot be reused because file 'settings.gradle.kts' has changed.
+
+BUILD SUCCESSFUL in 12s
+6 actionable tasks: 1 executed, 5 up-to-date
+Configuration cache entry stored.
+
+real    0m12.428s
+user    0m1.187s
+sys     0m0.215s
+Calculating task graph as configuration cache cannot be reused because file 'settings.gradle.kts' has changed.
+
+BUILD SUCCESSFUL in 5s
+8 actionable tasks: 1 executed, 7 up-to-date
+Configuration cache entry stored.
+
+real    0m5.692s
+user    0m0.957s
+sys	0m0.132s
+Calculating task graph as configuration cache cannot be reused because file 'settings.gradle.kts' has changed.
+
+BUILD SUCCESSFUL in 4s
+42 actionable tasks: 1 executed, 41 up-to-date
+Configuration cache entry stored.
+
+real    0m4.059s
+user    0m1.020s
+sys     0m0.141s
+Calculating task graph as configuration cache cannot be reused because file 'settings.gradle.kts' has changed.
+
+BUILD SUCCESSFUL in 1s
+45 actionable tasks: 1 executed, 44 up-to-date
+Configuration cache entry stored.
+
+real    0m1.156s
+user    0m0.957s
+sys     0m0.126s
+kushal@fedora:~/src/kotlin/terlingua-android$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

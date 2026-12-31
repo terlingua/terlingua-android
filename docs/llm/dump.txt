@@ -1,4 +1,4 @@
-# terlingua-android export 2026-12-31T18:53:33Z
+# terlingua-android export 2026-12-31T19:10:15Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -3034,6 +3034,7 @@ docs/
         files/
           terlingua-android-app.patch
           terlingua-android-build-logic.patch
+          terlingua-android-ci-fix.tar.gz
           terlingua-android-netperm-fix.tar.gz
           terlingua-android-plugin-receivers.patch
           terlingua-android-ui-overhaul.tar.gz
@@ -3047,12 +3048,14 @@ docs/
           3.md
           4.md
           5.md
+          6.md
         terminal.txt
       gemini/
         prompts/
           1.md
           2.md
           3.md
+          4.md
 export.sh
 gradle.properties
 gradle/
@@ -3171,6 +3174,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           cache-provider: basic
+          cache-read-only: ${{ github.ref_name != github.event.repository.default_branch || job.status != 'success' }}
 
       - name: Install Android SDK packages
         run: |
@@ -4165,6 +4169,14 @@ base64 -w0 release.keystore > release.keystore.base64   # paste into the KEYSTOR
 ```
 
 Keep the keystore safe: Obtainium (and Android) only accept updates signed with the same key.
+
+### CI dependency downloads
+
+- Both `settings.gradle.kts` files list Google's mirror of Maven Central ahead of Maven Central itself, because
+  Maven Central rate-limits shared CI addresses with `429 Too Many Requests`. Maven Central stays as the fallback
+  for artifacts the mirror does not have yet.
+- `release.yml` saves the Gradle cache only when every step has passed. Entries are never overwritten, so a cache
+  saved by a failed run would otherwise be restored, incomplete, until a Gradle file changes.
 
 ### CI Signing Secrets
 
@@ -14881,9 +14893,18 @@ org.gradle.configuration-cache=true
 org.gradle.caching=true
 
 ==> build-logic/settings.gradle.kts <==
+pluginManagement {
+    repositories {
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") { name = "MavenCentralMirror" }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
 dependencyResolutionManagement {
     repositories {
         google()
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") { name = "MavenCentralMirror" }
         mavenCentral()
         gradlePluginPortal()
     }
@@ -17324,8 +17345,9 @@ pluginManagement {
     includeBuild("build-logic")
     repositories {
         google()
-        mavenCentral()
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") { name = "MavenCentralMirror" }
         gradlePluginPortal()
+        mavenCentral()
     }
 }
 
@@ -17337,6 +17359,7 @@ dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {
         google()
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") { name = "MavenCentralMirror" }
         mavenCentral()
     }
 }
