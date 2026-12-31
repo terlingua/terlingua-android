@@ -230,6 +230,14 @@ base64 -w0 release.keystore > release.keystore.base64   # paste into the KEYSTOR
 
 Keep the keystore safe: Obtainium (and Android) only accept updates signed with the same key.
 
+### CI dependency downloads
+
+- Both `settings.gradle.kts` files list Google's mirror of Maven Central ahead of Maven Central itself, because
+  Maven Central rate-limits shared CI addresses with `429 Too Many Requests`. Maven Central stays as the fallback
+  for artifacts the mirror does not have yet.
+- `release.yml` saves the Gradle cache only when every step has passed. Entries are never overwritten, so a cache
+  saved by a failed run would otherwise be restored, incomplete, until a Gradle file changes.
+
 ### CI Signing Secrets
 
 GitHub Actions (`release.yml`) expects these repository secrets:
